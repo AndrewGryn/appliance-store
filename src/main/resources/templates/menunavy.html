@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{app.name}">Магазин Побутової Техніки</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #212529;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+
+        .navbar.navbar-dark.bg-primary .lang-switch a.btn-lang {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #000000 !important;
+            border-radius: 6px !important;
+            padding: 4px 10px !important;
+            margin: 0 3px !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+            line-height: 1.2 !important;
+            display: inline-block !important;
+            transition: all 0.2s ease-in-out !important;
+        }
+
+        .navbar.navbar-dark.bg-primary .lang-switch a.btn-lang:hover,
+        .navbar.navbar-dark.bg-primary .lang-switch a.btn-lang:focus,
+        .navbar.navbar-dark.bg-primary .lang-switch a.btn-lang:active {
+            background-color: #f2f2f2 !important;
+            color: #000000 !important;
+            border-color: #000000 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<div th:fragment="navy">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-semibold" th:text="#{app.name}" th:href="@{/}">
+                Магазин Побутової Техніки
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav"
+                    aria-expanded="false" aria-label="Перемикач навігації">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" th:text="#{menu.home}" th:href="@{/}">Головна</a></li>
+                    <li class="nav-item"><a class="nav-link" th:text="#{menu.clients}" th:href="@{/clients}">Клієнти</a></li>
+                    <li class="nav-item"><a class="nav-link" th:text="#{menu.employees}" th:href="@{/employees}">Працівники</a></li>
+                    <li class="nav-item"><a class="nav-link" th:text="#{menu.manufacturers}" th:href="@{/manufacturers}">Виробники</a></li>
+                    <li class="nav-item"><a class="nav-link" th:text="#{menu.appliances}" th:href="@{/appliances}">Техніка</a></li>
+                    <li class="nav-item"><a class="nav-link" th:text="#{menu.orders}" th:href="@{/orders}">Замовлення</a></li>
+                </ul>
+
+                <!-- Праворуч -->
+                <div class="d-flex align-items-center">
+                    <!-- Кнопки мов -->
+                    <div class="lang-switch me-3">
+                        <a th:href="@{/?lang=uk}" class="btn-lang"
+                           style="background:#fff!important;color:#000!important;border:1px solid #000!important;
+                           border-radius:6px!important;padding:4px 10px!important;text-decoration:none!important;
+                           display:inline-block!important;">UA</a>
+
+                        <a th:href="@{/?lang=en}" class="btn-lang"
+                           style="background:#fff!important;color:#000!important;border:1px solid #000!important;
+                           border-radius:6px!important;padding:4px 10px!important;text-decoration:none!important;
+                           display:inline-block!important;">EN</a>
+                    </div>
+
+                    <!-- Логін / Логаут -->
+                    <div th:if="${#authorization.expression('isAuthenticated()')}">
+                        <a class="btn btn-outline-light btn-sm" th:href="@{/logout}" th:text="#{menu.logout}">Вийти</a>
+                    </div>
+                    <div th:unless="${#authorization.expression('isAuthenticated()')}">
+                        <a class="btn btn-light btn-sm" th:href="@{/login}" th:text="#{menu.login}">Увійти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+
+
+<main>
+    <div class="container py-5 mb-5">
+        <h1 class="text-center" th:text="#{app.title}">Магазин Побутової Техніки</h1>
+        <p class="text-center" th:text="#{menu.home}">Головна</p>
+    </div>
+</main>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{app.name}">Магазин Побутової Техніки</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:insert="~{menunavy::navy}"></div>
+
+<div class="container mt-5 text-center">
+    <h1 th:text="#{app.name}">Магазин Побутової Техніки</h1>
+    <p class="lead" th:text="#{menu.home}">Головна сторінка</p>
+</div>
+
+
+</body>
+</html>
